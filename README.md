@@ -1,29 +1,24 @@
 # TaskFlow API
 
-![CI](https://github.com/RuppenthalJoaoVictor/taskflow-api/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/ruppenthalJVdev/taskflow-api/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 ![Code style](https://img.shields.io/badge/code%20style-Ruff-261230?style=for-the-badge)
 
-API REST de gerenciamento de tarefas com **autenticação JWT**, **isolamento por
-usuário**, **testes automatizados** e **CI/CD** — projeto de portfólio para
-demonstrar boas práticas de desenvolvimento em Python.
+API REST de gerenciamento de tarefas com **autenticação JWT**, **isolamento por usuário**, **testes automatizados** e **CI/CD** — projeto de estudo para aprender desenvolvimento de APIs em Python.
 
 > Status: 🚧 em desenvolvimento
 
+> **Nota honesta:** este projeto foi gerado com apoio de um agente de IA, para teste e estudo. Estou revisando e aprendendo cada parte dele — minha base hoje é Python básico. Não é um projeto que eu tenha construído do zero sozinho.
+
 ## 📸 Documentação interativa
 
-Ao rodar a aplicação localmente, a documentação fica disponível em
-<http://localhost:8000/docs> (Swagger UI) e <http://localhost:8000/redoc>.
+Ao rodar a aplicação localmente, a documentação fica disponível em <http://localhost:8000/docs> (Swagger UI) e <http://localhost:8000/redoc>.
 
 ## 🎯 O problema que resolve
 
-Organizar tarefas em planilhas e apps de bloco de notas é comum, mas esses
-sistemas não estão acessíveis via API, não oferecem autenticação e são difíceis
-de integrar com outros serviços. TaskFlow centraliza tarefas em uma API REST
-simples, documentada e testada, pronta para ser consumida por um front-end ou
-outro backend.
+Organizar tarefas em planilhas e apps de bloco de notas é comum, mas esses sistemas não estão acessíveis via API, não oferecem autenticação e são difíceis de integrar com outros serviços. TaskFlow centraliza tarefas em uma API REST simples, documentada e testada, pronta para ser consumida por um front-end ou outro backend.
 
 ## ✨ Funcionalidades
 
@@ -84,7 +79,7 @@ taskflow-api/
 
 ```bash
 # 1. Clone e entre na pasta
-git clone https://github.com/RuppenthalJoaoVictor/taskflow-api.git
+git clone https://github.com/ruppenthalJVdev/taskflow-api.git
 cd taskflow-api
 
 # 2. Crie o ambiente virtual
@@ -121,7 +116,7 @@ curl -X POST http://localhost:8000/auth/login \
 ### Criar e listar tarefas
 
 ```bash
-TOKEN="seu-token-aqui"
+TOKEN=seu-token-aqui
 
 # Criar
 curl -X POST http://localhost:8000/tasks \
@@ -152,17 +147,11 @@ mypy src                  # verificação de tipos
 
 ## 🧠 Decisões de projeto
 
-- **SQLAlchemy 2.0 com padrão `Mapped`/`mapped_column`** em vez de `declarative_base`
-  clássico: mais tipado e idiomático na versão atual.
-- **Repository pattern simplificado** — a lógica de acesso fica em
-  `api/routes/`, isolada de forma que possa ser movida para um `repositories/`
-  sem alterar as rotas.
-- **`404` em vez de `403` para recursos de outro usuário**, evitando vazar a
-  existência de dados que não pertencem a quem requisita.
-- **Configuração por `pydantic-settings`** para que nenhuma credencial fique
-  hardcoded — trocável por variável de ambiente em produção.
-- **Testes com SQLite em memória e `StaticPool`**, que é a forma mais rápida de
-  testar SQLAlchemy sem subir um banco real.
+- **SQLAlchemy 2.0 com padrão `Mapped`/`mapped_column`** em vez de `declarative_base` clássico: mais tipado e idiomático na versão atual.
+- **Repository pattern simplificado** — a lógica de acesso fica em `api/routes/`, isolada de forma que possa ser movida para um `repositories/` sem alterar as rotas.
+- **`404` em vez de `403` para recursos de outro usuário**, evitando vazar a existência de dados que não pertencem a quem requisita.
+- **Configuração por `pydantic-settings`** para que nenhuma credencial fique hardcoded — trocável por variável de ambiente em produção.
+- **Testes com SQLite em memória e `StaticPool`**, que é a forma mais rápida de testar SQLAlchemy sem subir um banco real.
 
 ## 📄 Licença
 
@@ -170,7 +159,6 @@ Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
 
 ## 👤 Autor
 
-**João Victor Amaral Ruppenthal** — [@RuppenthalJoaoVictor](https://github.com/RuppenthalJoaoVictor)
+**João Victor Amaral Ruppenthal** — [@ruppenthalJVdev](https://github.com/ruppenthalJVdev)
 
-Este projeto existe como demonstração pública de estudos em Python e boas práticas
-de API. Contribuições são bem-vindas!
+Este projeto existe como demonstração pública de estudos em Python e APIs. Contribuições são bem-vindas!
