@@ -55,7 +55,7 @@ implementação diferente e melhor do que a que você imaginou.
 
    ```text
    feat: adiciona endpoint de relatórios
-   fix: corrige cálculo de streak ao virar o mês
+   fix: corrige validação de token expirado
    test: cobre paginação com limite máximo
    docs: atualiza exemplo de requisição no README
    chore: atualiza dependências de desenvolvimento
@@ -65,7 +65,7 @@ implementação diferente e melhor do que a que você imaginou.
 
 ### Antes de abrir o PR
 
- checklist local:
+Checklist local:
 
 ```bash
 pytest              # todos os testes passando
